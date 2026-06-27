@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Fredoka", system-ui, sans-serif;
+  --font-playful: "Fredoka", "Vazirmatn", sans-serif;
+}
+
+/* Custom sparkly scrollbars and animations */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fdf2f8; 
+}
+::-webkit-scrollbar-thumb {
+  background: #f472b6; 
+  border-radius: 9999px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2.5s ease-in-out infinite;
+}
+
+/* RTL support and nice fonts */
+body {
+  font-family: var(--font-sans);
+  direction: rtl;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #1a0b32; /* cosmic background */
+  background: radial-gradient(circle at top right, #3b0764, #1a0b32 70%);
+  color: #ffffff;
+}
+
